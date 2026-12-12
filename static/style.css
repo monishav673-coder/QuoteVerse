@@ -1,0 +1,430 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #090613;
+    --card: rgba(28, 19, 46, 0.82);
+    --purple: #a855f7;
+    --light-purple: #d8b4fe;
+    --text: #f8f4ff;
+    --muted: #b7a8ca;
+    --border: rgba(216, 180, 254, 0.17);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 15% 15%, rgba(126, 34, 206, 0.20), transparent 32%),
+        radial-gradient(circle at 85% 70%, rgba(91, 33, 182, 0.17), transparent 35%),
+        linear-gradient(135deg, #090613, #120a20 55%, #090613);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background stars */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.45;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 90px 80px, #c084fc, transparent),
+        radial-gradient(1px 1px at 150px 150px, #ffffff, transparent),
+        radial-gradient(2px 2px at 220px 40px, #d8b4fe, transparent);
+    background-size: 260px 200px;
+    animation: twinkle 5s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 0.65; }
+}
+
+/* Navigation */
+
+.navbar {
+    width: min(1100px, 90%);
+    margin: auto;
+    padding: 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: white;
+    text-shadow: 0 0 18px rgba(168, 85, 247, 0.7);
+}
+
+.creator-tag {
+    color: var(--light-purple);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 9px 15px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    background: rgba(168, 85, 247, 0.08);
+}
+
+/* Main hero */
+
+.hero {
+    width: min(850px, 90%);
+    margin: 65px auto 35px;
+    text-align: center;
+    animation: fadeUp 1s ease both;
+}
+
+.eyebrow {
+    color: var(--light-purple);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.15;
+    font-weight: 600;
+    background: linear-gradient(90deg, #ffffff, #d8b4fe, #a855f7);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 560px;
+    margin: 18px auto 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.welcome-message {
+    margin-top: 22px;
+    color: #e4c8ff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    animation: fadeUp 1.3s ease both;
+}
+
+#today-date {
+    margin-top: 12px;
+    color: #bba9d2;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Quote card */
+
+.quote-card {
+    width: min(720px, 90%);
+    margin: 45px auto 90px;
+    padding: 45px 45px 32px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    backdrop-filter: blur(18px);
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.35),
+        0 0 35px rgba(168, 85, 247, 0.10);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 1.2s ease both;
+}
+
+.quote-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c084fc, transparent);
+}
+
+.card-label {
+    color: var(--light-purple);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.quote-symbol {
+    font-family: Georgia, serif;
+    font-size: 90px;
+    line-height: 1;
+    margin: 25px 0 5px;
+    color: #a855f7;
+    opacity: 0.75;
+}
+
+#quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(23px, 4vw, 32px);
+    line-height: 1.6;
+    font-weight: 500;
+    color: #fff;
+    margin: 10px 0 22px;
+}
+
+#quote-author {
+    color: var(--light-purple);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+#quote-author::before {
+    content: "— ";
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 35px;
+}
+
+#new-quote-btn,
+.copy-button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#new-quote-btn {
+    color: #fff;
+    background: linear-gradient(110deg, #9333ea, #c084fc);
+    box-shadow: 0 7px 25px rgba(147, 51, 234, 0.3);
+}
+
+#new-quote-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.5);
+}
+
+.copy-button {
+    color: var(--light-purple);
+    background: rgba(168, 85, 247, 0.10);
+    border: 1px solid var(--border);
+}
+
+.copy-button:hover {
+    color: white;
+    background: rgba(168, 85, 247, 0.25);
+    transform: translateY(-4px);
+}
+
+#message {
+    min-height: 20px;
+    margin-top: 18px;
+    color: #c4a5fd;
+    font-size: 12px;
+}
+
+.card-bottom {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: #9383aa;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Inspiration journal */
+
+.history-section {
+    width: min(850px, 90%);
+    margin: 0 auto 90px;
+    animation: fadeUp 1.4s ease both;
+}
+
+.history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.history-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.journal-icon {
+    font-size: 24px;
+    color: var(--light-purple);
+}
+
+#history-list {
+    display: grid;
+    gap: 14px;
+}
+
+.history-item {
+    padding: 22px 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(28, 19, 46, 0.65);
+    transition: 0.3s ease;
+}
+
+.history-item:hover {
+    transform: translateX(5px);
+    border-color: rgba(192, 132, 252, 0.55);
+    background: rgba(58, 35, 82, 0.55);
+}
+
+.history-item p {
+    color: #f3e8ff;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.history-item span {
+    display: block;
+    margin-top: 10px;
+    color: var(--light-purple);
+    font-size: 12px;
+}
+
+/* Footer */
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: #9383aa;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-star {
+    color: #c084fc;
+    font-size: 17px;
+}
+
+.creator-credit {
+    color: var(--light-purple);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Toast notification */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    padding: 13px 22px;
+    border-radius: 30px;
+    color: white;
+    background: #7e22ce;
+    box-shadow: 0 5px 25px rgba(126, 34, 206, 0.4);
+    font-size: 13px;
+    opacity: 0;
+    transition: 0.4s ease;
+    z-index: 10;
+}
+
+.toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+/* Quote refresh animation */
+
+.refresh {
+    animation: quoteRefresh 0.6s ease;
+}
+
+@keyframes quoteRefresh {
+    0% { opacity: 0.3; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 20px 0;
+        flex-direction: column;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .creator-tag {
+        font-size: 9px;
+    }
+
+    .hero {
+        margin-top: 45px;
+    }
+
+    .quote-card {
+        padding: 32px 20px 25px;
+        margin-top: 30px;
+    }
+
+    .quote-symbol {
+        font-size: 70px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    #new-quote-btn,
+    .copy-button {
+        width: 100%;
+    }
+
+    .history-heading h2 {
+        font-size: 25px;
+    }
+}

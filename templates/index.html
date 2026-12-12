@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuoteVerse | Designed by Monisha</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <nav class="navbar">
+        <div class="brand">✦ QuoteVerse</div>
+        <span class="creator-tag">AN ORIGINAL CREATION BY MONISHA</span>
+    </nav>
+
+    <header class="hero">
+
+        <span class="eyebrow">✧ YOUR DAILY DOSE OF MAGIC ✧</span>
+
+        <h1>Words that <span>inspire.</span></h1>
+
+        <p>A beautiful space for thoughts, dreams and inspiration.</p>
+
+        <div class="welcome-message">
+            Welcome to my creative universe ✨
+        </div>
+
+        <div id="today-date"></div>
+
+    </header>
+
+    <main>
+
+        <section class="quote-card">
+
+            <div class="card-label">TODAY'S INSPIRATION</div>
+
+            <div class="quote-symbol">“</div>
+
+            <p id="quote-text">
+                Every great journey begins with a single step.
+            </p>
+
+            <p id="quote-author">— QuoteVerse</p>
+
+            <div class="button-group">
+
+                <button id="new-quote-btn">
+                    ✨ Discover a Quote
+                </button>
+
+                <button id="copy-btn" class="copy-button">
+                    ◈ Copy Quote
+                </button>
+
+            </div>
+
+            <p id="message"></p>
+
+            <div class="card-bottom">
+                <span>✦ A thought worth remembering</span>
+                <span>Made with creativity ♡</span>
+            </div>
+
+        </section>
+
+        <section class="history-section">
+
+            <div class="history-heading">
+
+                <div>
+                    <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+                    <h2>✧ Inspiration Journal</h2>
+                </div>
+
+                <span class="journal-icon">📖</span>
+
+            </div>
+
+            <div id="history-list">
+                Your saved quotes will appear here.
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div class="footer-star">✦</div>
+
+        <h2>QuoteVerse</h2>
+
+        <p>Every quote tells a story. Make yours inspiring.</p>
+
+        <div class="creator-credit">
+            Designed & Developed by <strong>Monisha</strong>
+        </div>
+
+        <small>© 2026 QuoteVerse | All Rights Reserved</small>
+
+    </footer>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+
+    const button = document.getElementById("new-quote-btn");
+    const copyButton = document.getElementById("copy-btn");
+
+    const quoteText = document.getElementById("quote-text");
+    const quoteAuthor = document.getElementById("quote-author");
+
+    const historyList = document.getElementById("history-list");
+    const message = document.getElementById("message");
+    const toast = document.getElementById("toast");
+
+    // Display today's date
+    const dateElement = document.getElementById("today-date");
+
+    dateElement.textContent = new Date().toLocaleDateString(
+        "en-IN",
+        {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        }
+    );
+
+    // Load saved quote history
+    async function loadHistory() {
+
+        try {
+
+            const response = await fetch("/history");
+
+            if (!response.ok) {
+                throw new Error("History unavailable");
+            }
+
+            const quotes = await response.json();
+
+            historyList.innerHTML = "";
+
+            if (quotes.length === 0) {
+
+                historyList.textContent =
+                    "Your inspiration journal is waiting for its first quote ✨";
+
+                return;
+            }
+
+            quotes.forEach(quote => {
+
+                const item = document.createElement("div");
+                item.className = "history-item";
+
+                const text = document.createElement("p");
+                text.textContent = "“" + quote.quote_text + "”";
+
+                const author = document.createElement("small");
+                author.textContent = "— " + quote.author;
+
+                item.appendChild(text);
+                item.appendChild(author);
+
+                historyList.appendChild(item);
+
+            });
+
+        } catch (error) {
+
+            historyList.textContent = "Unable to load history.";
+
+        }
+
+    }
+
+    // Generate a new quote
+    async function getQuote() {
+
+        button.disabled = true;
+        button.textContent = "Finding Magic... ✨";
+
+        message.textContent = "";
+
+        try {
+
+            const response = await fetch("/get-quote");
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Quote unavailable");
+            }
+
+            quoteText.textContent = data.text;
+            quoteAuthor.textContent = "— " + data.author;
+
+            quoteText.classList.remove("refresh");
+
+            void quoteText.offsetWidth;
+
+            quoteText.classList.add("refresh");
+
+            await loadHistory();
+
+        } catch (error) {
+
+            message.textContent =
+                "Oops! Unable to fetch a quote. Please try again.";
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "✨ Discover a Quote";
+
+        }
+
+    }
+
+    // Copy current quote
+    copyButton.addEventListener("click", async () => {
+
+        const text =
+            "“" + quoteText.textContent + "” " +
+            quoteAuthor.textContent;
+
+        try {
+
+            await navigator.clipboard.writeText(text);
+
+            toast.textContent = "Quote copied successfully! ✨";
+
+        } catch (error) {
+
+            toast.textContent = "Copy is unavailable in this browser.";
+
+        }
+
+        toast.classList.add("show");
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2200);
+
+    });
+
+    button.addEventListener("click", getQuote);
+
+    // Load history when page opens
+    loadHistory();
+
+</script>
+
+</body>
+</html>
